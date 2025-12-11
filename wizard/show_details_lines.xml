@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="order_lines_details_wizard_form" model="ir.ui.view">
+        <field name="name">order.lines.details.wizard.form</field>
+        <field name="model">order.lines.details.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Order Lines Details Wizard">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <field name="partner_id" readonly="1"/>
+                        <field name="date_order" readonly="1"/>
+                        <field name="payment_term_id" readonly="1"/>
+                    </group>
+                    <notebook>
+                        <page string="Lines">
+                            <field name="line_ids" readonly="1">
+                                <list>
+                                    <field name="product_template_id"/>
+                                    <field name="product_uom_qty"/>
+                                    <field name="price_unit"/>
+                                    <field name="tax_ids" widget="many2many_tax_tags"/>
+                                    <field name="price_subtotal"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                    <group>
+                        <field name="amount_untaxed" readonly="1"/>
+                        <field name="amount_total" readonly="1"/>
+                    </group>
+                    <footer>
+                        <button string="Create Invoice" type="object" name="action_create_invoice" class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!--    <record id="action_open_order_lines_details_wizard" model="ir.actions.act_window">-->
+    <!--        <field name="name">Order Lines Details Wizard</field>-->
+    <!--        <field name="res_model">order.lines.details.wizard</field>-->
+    <!--        <field name="view_mode">form</field>-->
+    <!--        <field name="target">current</field>-->
+    <!--        <field name="context">{}</field>-->
+    <!--    </record>-->
+</odoo>
